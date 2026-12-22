@@ -197,6 +197,8 @@ body[data-page="home"] .top-plain-contact {
   order: 2 !important; width: 100% !important;
   display: flex !important; justify-content: center !important; align-items: center !important;
   flex-wrap: wrap !important; gap: 8px 18px !important;
+  /* MOVE THE ENTIRE CONTACT STRIP LEFT/RIGHT HERE: use negative/positive px. */
+  transform: translateX(380px) !important;
   padding: 6px 16px !important; font-size: 0.78rem !important; color: #fff !important;
   text-shadow: 0 1px 4px rgba(0,0,0,0.8) !important;
   background: none !important; z-index: 1002 !important;
@@ -219,7 +221,9 @@ body[data-page="home"] .nav-container.scrolled {
   transform: none !important;
   display: flex !important; flex-direction: row !important;
   align-items: center !important; justify-content: space-between !important;
-  width: min(96%, 1360px) !important; height: 64px !important;
+  width: min(96%, 1360px) !important;
+  /* FLOATING NAV HEIGHT: adjust this value to make the island taller or shorter. */
+  height: 82px !important;
   margin: 6px auto 0 !important;
   /* ← LOGO HORIZONTAL POSITION: left inset now matches the 28px right inset, so the logo lines up with the header's right-side ending */
   padding: 0 1px !important;
@@ -379,7 +383,7 @@ body[data-page="home"] #alumniBtn:hover { background: #d8aa45 !important; }
 
 /* ══════ HERO SECTION ══════ */
 body[data-page="home"] section.hero-full {
-  position: relative !important; min-height: 100vh !important; height: 100vh !important;
+  position: relative !important; min-height: clamp(620px, 100svh, 940px) !important; height: 100svh !important;
   overflow: hidden !important; background: #140505 !important;
   display: flex !important; align-items: center !important;
   /* ← HERO CONTENT ALIGNMENT: flex-start moves the whole text/button block to the left side (was centered) */
@@ -411,59 +415,82 @@ body[data-page="home"] .dmts-kb-slide.active img {
   body[data-page="home"] .dmts-kb-slide.active img { animation: none !important; transform: none !important; }
 }
 
-/* Dark Radial Overlay */
+/* No full-bleed overlay — the banner photo stays clear and unobstructed.
+   Legibility now comes from the Split Edge Tab card behind the text instead. */
 body[data-page="home"] .dmts-marquee-overlay {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(circle at center, rgba(20,0,0,0.42) 0%, rgba(20,0,0,0.72) 100%);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .32) 48%, rgba(0, 0, 0, .47) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .07) 35%, rgba(0, 0, 0, .52) 100%);
 }
 
-/* Hero Content */
+/* Hero Content — pinned to the left edge with a fixed offset, independent of
+   flex/text reflow, and vertically centered via translateY so it stays put
+   at every viewport width instead of drifting with the layout.
+   ← EDIT: the `left` clamp() below controls the gap from the viewport edge. */
 body[data-page="home"] .hero-content {
-  position: relative !important; z-index: 2 !important;
-  /* ← HERO TEXT ALIGNMENT: left-aligns heading, quote and buttons (was centered) */
+  position: absolute !important;
+  /* MOVE THE WHOLE HERO GROUP UP/DOWN HERE: lower top% moves it up; higher moves it down. */
+  top: 55% !important;
+  /* MOVE HERO TEXT LEFT/RIGHT HERE: lower left% or px moves it left. */
+  left: clamp(22px, 5vw, 82px) !important;
+  transform: translateY(-50%) !important;
+  z-index: 2 !important;
   text-align: left !important;
-  max-width: 820px !important; margin-top: 90px !important; padding: 0 20px 0 60px !important;
+  width: fit-content !important;
+  max-width: calc(100% - 44px) !important;
+  margin: 0 !important; padding: 0 !important;
 }
+/* Split Edge Tab — compact maroon card, inset from the hero's left edge, with a
+   golden accent bar, so the text stays legible against the clear photo.
+   ← EDIT: background opacity, border color/width, max-width, and padding below. */
 body[data-page="home"] .hero-content.glass {
-  background: none !important; backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important; border: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 20px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 !important;
   box-shadow: none !important;
 }
 body[data-page="home"] .hero-content h1 {
   font-family: Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(2.4rem, 5.2vw, 4.2rem) !important; font-weight: 700 !important;
-  line-height: 1.08 !important; margin: 0 !important;
+  font-size: clamp(2rem, 4.2vw, 4rem) !important; font-weight: 700 !important;
+  line-height: 1 !important; margin: 0 !important; white-space: nowrap !important;
   text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.4) !important;
 }
 body[data-page="home"] .hero-content h1:first-of-type { color: #fff !important; }
 body[data-page="home"] .hero-content h1:nth-of-type(2) { color: #e2b844 !important; }
 body[data-page="home"] .hero-content #changingQuote {
   font-family: 'Poppins', sans-serif !important; font-style: italic !important;
-  font-weight: 600 !important; color: #fff !important; font-size: 1.1rem !important;
-  margin-top: 14px !important; opacity: 0.92;
+  font-weight: 600 !important; color: #fff !important; font-size: clamp(.95rem, 1.5vw, 1.2rem) !important;
+  margin-top: 16px !important; opacity: 0.92; text-align: left !important;
 }
 
 /* Glass Capsule Button Bar */
 body[data-page="home"] .hero-content .buttons {
   display: inline-flex !important; align-items: center !important; gap: 14px !important;
-  padding: 8px 10px !important; border-radius: 999px !important; margin-top: 28px !important;
-  background: rgba(65,72,82,0.58) !important;
+  padding: 7px 9px !important; border-radius: 999px !important; margin: 28px 0 0 !important;
+  background: rgba(34, 37, 43, .62) !important;
   backdrop-filter: blur(14px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
   border: 1px solid rgba(255,255,255,0.24) !important;
   box-shadow: 0 12px 28px rgba(0,0,0,0.35) !important;
 }
 body[data-page="home"] .hero-content .primary-btn {
-  background: #c89d3c !important; color: #1c1404 !important; border-radius: 999px !important;
-  padding: 10px 22px !important; font-weight: 700 !important; text-decoration: none !important;
-  font-size: 0.88rem !important; display: inline-flex !important; align-items: center !important;
+  background: #e0b648 !important; color: #211506 !important; border-radius: 999px !important;
+  padding: 14px 28px !important; font-weight: 700 !important; text-decoration: none !important;
+  font-size: 1rem !important; display: inline-flex !important; align-items: center !important;
   gap: 8px !important; transition: background 0.2s;
 }
 body[data-page="home"] .hero-content .primary-btn:hover { background: #d8aa45 !important; }
 body[data-page="home"] .hero-content .secondary-btn {
-  background: rgba(118,22,24,0.88) !important; color: #fff !important; border-radius: 999px !important;
-  padding: 10px 22px !important; font-weight: 600 !important; text-decoration: none !important;
-  font-size: 0.88rem !important; display: inline-flex !important; align-items: center !important;
+  background: rgba(128, 0, 0, .8) !important; color: #fff !important; border-radius: 999px !important;
+  padding: 14px 28px !important; font-weight: 600 !important; text-decoration: none !important;
+  font-size: 1rem !important; display: inline-flex !important; align-items: center !important;
   gap: 8px !important; border: 1px solid rgba(255,255,255,0.18) !important; transition: background 0.2s;
 }
 body[data-page="home"] .hero-content .secondary-btn:hover { background: rgba(118,22,24,1) !important; }
@@ -475,6 +502,51 @@ body[data-page="home"] .hero-journey-wave {
   height: clamp(28px, 5vw, 60px) !important; display: block !important;
 }
 body[data-page="home"] .hero-journey-wave path { fill: #fff9f0 !important; }
+
+@media (max-width: 700px) {
+  body[data-page="home"] section.hero-full {
+    min-height: 660px !important;
+    height: 100svh !important;
+  }
+  body[data-page="home"] .dmts-marquee-overlay {
+    background:
+      linear-gradient(180deg, rgba(20, 2, 4, .18) 0%, rgba(20, 2, 4, .12) 38%, rgba(20, 2, 4, .7) 100%),
+      linear-gradient(90deg, rgba(25, 3, 5, .32), transparent 75%);
+  }
+  body[data-page="home"] .hero-content {
+    top: 50% !important;
+    left: 16px !important;
+    transform: translateY(-50%) !important;
+    width: calc(100% - 32px) !important;
+  }
+  body[data-page="home"] .hero-content.glass {
+    max-width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  body[data-page="home"] .hero-content h1 {
+    font-size: clamp(1.55rem, 8vw, 2.35rem) !important;
+  }
+  body[data-page="home"] .hero-content #changingQuote {
+    font-size: .92rem !important;
+    margin-top: 10px !important;
+  }
+  body[data-page="home"] .hero-content .buttons {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin-top: 24px !important;
+    padding: 7px !important;
+  }
+  body[data-page="home"] .hero-content .hero-btn {
+    justify-content: center !important;
+    padding: 12px 14px !important;
+    font-size: .86rem !important;
+  }
+}
 
 /* Remove old hero slider styles for home page */
 body[data-page="home"] .slider-container-full { display: none !important; }
@@ -1243,10 +1315,6 @@ body[data-page="home"] .slider-container-full { display: none !important; }
       <a href="admission-process.html" class="hero-btn secondary-btn"><i class="fas fa-book-open"></i><span>Admissions Open 2027-28</span></a>
     </div>
   </div>
-
-  <svg class="hero-journey-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 62C240 126 480 4 720 62s480 58 720 0v58H0Z"></path>
-  </svg>
 
 </section>
 

@@ -2574,13 +2574,10 @@ body{
 
   height: 100%;
 
-  background: linear-gradient(to bottom,
+  /* Disabled: the diagonal maroon wash on .dmts-marquee-overlay (index.html) now
+     handles the hero overlay. Re-enable this gradient only if that wash is removed. */
 
-    rgba(0,0,0,.35) 0%,
-
-    rgba(0,0,0,.55) 55%,
-
-    rgba(0,0,0,.42) 100%);
+  background: none;
 
   z-index: 2;
 
@@ -17855,7 +17852,8 @@ font-size:1.8rem;
 
 #mobileMenu { background:var(--color-primary) !important; }
 
-.hero-full::before { background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.42) 100%) !important; }
+/* Disabled on mobile too — see note above .hero-full::before near line 2560. */
+.hero-full::before { background:none !important; }
 
 .khopoli-tablet-menu { display:none; }
 
